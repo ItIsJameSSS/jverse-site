@@ -131,6 +131,7 @@
     <nav>
       <a href="#how">Как это работает</a>
       <a href="#data">База</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/ItIsJameSSS/jverse">GitHub</a>
     </nav>
   </header>
@@ -250,6 +251,56 @@
         <div class="ico">🔗</div>
         <h3>Прямые ссылки</h3>
         <p>Формат: <code>raw.githubusercontent.com/…/tracks/&lt;id&gt;</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2>Проверка файла</h2>
+    <p class="lead">Контрольная сумма APK — убедись, что скачал именно тот файл.</p>
+    <div class="card" style="margin-bottom:16px">
+      <h3>SHA-256</h3>
+      <p style="word-break:break-all; font-family:ui-monospace,Consolas,monospace; font-size:13px; color:#D9D3F5">
+        6BF7C6B09361DF519EA22114EB2B7E155CD7DCDFC7599705BA0DE371CACE7680
+      </p>
+      <p style="margin-top:10px">
+        Windows (PowerShell): <code>Get-FileHash .\JVerse-1.0.0.apk -Algorithm SHA256</code><br>
+        Linux / macOS: <code>sha256sum JVerse-1.0.0.apk</code>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Частые вопросы</h2>
+    <p class="lead">Коротко о том, что спрашивают чаще всего.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Как понять, что замены работают?</h3>
+          <p>В приложении JVerse горит зелёная точка и написано «замены включены». На слух — включи трек из базы и сравни со стримом.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Замены пропали после обновления Яндекс Музыки?</h3>
+          <p>Обновление перезаписывает патч. Открой JVerse заново, обработай свежий APK Яндекса и переустанови.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>В Android Auto Яндекс Музыка не видна?</h3>
+          <p>Android Auto → шестерёнка → 10 тапов по «Версия» → ⋮ → «Настройки разработчика» → включи «Неизвестные источники».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Удалил JVerse — замены останутся?</h3>
+          <p>Да. Патч живёт внутри Яндекс Музыки, JVerse нужен только для обработки и установки.</p>
+        </div>
       </div>
     </div>
   </section>
