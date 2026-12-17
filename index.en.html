@@ -114,6 +114,22 @@
     margin-top:18px; border:1px solid rgba(167,139,250,.28); background:rgba(124,58,237,.10);
     border-radius:14px; padding:16px 20px; font-size:14.5px; color:#D9D3F5;
   }
+  .artist-list{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  }
+  @media (max-width:860px){ .artist-list{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .artist-list{grid-template-columns:1fr} }
+  .artist-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px;
+    transition:.16s ease;
+  }
+  .artist-row:hover{border-color:rgba(167,139,250,.4)}
+  .artist-row .an{font-size:14.5px; font-weight:600}
+  .artist-row .ac{
+    font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.06);
+    border-radius:999px; padding:2px 10px; white-space:nowrap;
+  }
   footer{border-top:1px solid var(--line); margin-top:34px; padding:30px 0 46px; color:#71718A; font-size:13.5px}
   .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
   .foot a:hover{color:#fff}
@@ -131,6 +147,7 @@
     <nav>
       <a href="#how">How it works</a>
       <a href="#data">Base</a>
+      <a href="#artists">Artists</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/ItIsJameSSS/jverse">GitHub</a>
       <a href="index.html" title="Русский">RU</a>
@@ -256,6 +273,28 @@
     </div>
   </section>
 
+  <section id="artists">
+    <h2>Artists</h2>
+    <p class="lead">The base covers tracks by <b>1043 artists</b>. Most represented:</p>
+    <div class="artist-list">
+      <div class="artist-row"><span class="an">Слава КПСС</span><span class="ac">311</span></div>
+      <div class="artist-row"><span class="an">SCHOKK</span><span class="ac">291</span></div>
+      <div class="artist-row"><span class="an">dekma</span><span class="ac">221</span></div>
+      <div class="artist-row"><span class="an">i61</span><span class="ac">143</span></div>
+      <div class="artist-row"><span class="an">OG Buda</span><span class="ac">131</span></div>
+      <div class="artist-row"><span class="an">ЗАМАЙ</span><span class="ac">120</span></div>
+      <div class="artist-row"><span class="an">Ноггано</span><span class="ac">116</span></div>
+      <div class="artist-row"><span class="an">MAYOT</span><span class="ac">109</span></div>
+      <div class="artist-row"><span class="an">Кровосток</span><span class="ac">107</span></div>
+      <div class="artist-row"><span class="an">GONE.Fludd</span><span class="ac">101</span></div>
+      <div class="artist-row"><span class="an">Порнофильмы</span><span class="ac">100</span></div>
+      <div class="artist-row"><span class="an">УННВ</span><span class="ac">96</span></div>
+      <div class="artist-row"><span class="an">Boulevard Depo</span><span class="ac">92</span></div>
+      <div class="artist-row"><span class="an">kizaru</span><span class="ac">91</span></div>
+      <div class="artist-row"><span class="an">PHARAOH</span><span class="ac">88</span></div>
+    </div>
+  </section>
+
   <section id="verify">
     <h2>File verification</h2>
     <p class="lead">APK checksum — make sure you downloaded the right file.</p>
@@ -265,8 +304,8 @@
         6BF7C6B09361DF519EA22114EB2B7E155CD7DCDFC7599705BA0DE371CACE7680
       </p>
       <p style="margin-top:10px">
-        Windows (PowerShell): <code>Get-FileHash .\JVerse-1.0.0.apk -Algorithm SHA256</code><br>
-        Linux / macOS: <code>sha256sum JVerse-1.0.0.apk</code>
+        Windows (PowerShell): <code>Get-FileHash .\JVerse-1.1.0.apk -Algorithm SHA256</code><br>
+        Linux / macOS: <code>sha256sum JVerse-1.1.0.apk</code>
       </p>
     </div>
   </section>
