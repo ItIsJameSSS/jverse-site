@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JVerse — track replacements for Yandex Music</title>
+<meta name="description" content="JVerse — an independent replacement base for Yandex Music: 4671 tracks, covers and lyrics.">
+<link rel="icon" href="https://raw.githubusercontent.com/ItIsJameSSS/jverse/refs/heads/main/assets/logo.png">
+<style>
+  :root{
+    --violet:#5B21B6; --violet-2:#7C3AED; --violet-3:#A78BFA;
+    --bg:#0A0A10; --bg-2:#12121C; --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09); --text:#F4F4F7; --muted:#9A9AAE;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .glow{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(124,58,237,.38), transparent 70%),
+      radial-gradient(700px 420px at 85% 8%, rgba(91,33,182,.22), transparent 70%),
+      radial-gradient(600px 380px at 8% 30%, rgba(167,139,250,.10), transparent 70%);
+  }
+  .wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 22px}
+  header{display:flex; align-items:center; justify-content:space-between; padding:26px 0}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .brand span{font-size:19px}
+  nav{display:flex; gap:22px; font-size:14.5px; color:var(--muted)}
+  nav a:hover{color:#fff}
+  @media (max-width:680px){ nav{display:none} }
+
+  /* hero */
+  .hero{padding:56px 0 30px; text-align:center}
+  .logo{
+    width:112px;height:112px;border-radius:26px;margin:0 auto 26px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,var(--violet-2),var(--violet));
+    box-shadow:0 22px 60px -18px rgba(124,58,237,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .logo img{width:100%;height:100%;border-radius:26px}
+  h1{font-size:clamp(38px,7vw,64px); line-height:1.03; margin:0 0 14px; letter-spacing:-.03em}
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#fff 20%,var(--violet-3) 60%,var(--violet-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{color:var(--muted); font-size:clamp(15px,2.2vw,18.5px); max-width:620px; margin:0 auto 32px}
+  .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border-radius:14px;
+    font-weight:650; font-size:15.5px; border:1px solid transparent; transition:.18s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(160deg,var(--violet-2),var(--violet));
+    box-shadow:0 16px 40px -16px rgba(124,58,237,.9);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 22px 48px -16px rgba(124,58,237,1)}
+  .btn-ghost{background:var(--card); border-color:var(--line); color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .hint{margin-top:18px; font-size:13px; color:#6E6E85}
+
+  /* stats */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:48px 0 10px;
+  }
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  .stat{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 18px;
+    backdrop-filter:blur(10px);
+  }
+  .stat b{display:block; font-size:30px; letter-spacing:-.02em; line-height:1.1}
+  .stat i{font-style:normal; color:var(--muted); font-size:13.5px}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(24px,3.6vw,32px); margin:0 0 10px; letter-spacing:-.02em}
+  .lead{color:var(--muted); margin:0 0 28px; max-width:640px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px;
+    transition:.18s ease;
+  }
+  .card:hover{border-color:rgba(167,139,250,.4); transform:translateY(-3px)}
+  .ico{
+    width:42px;height:42px;border-radius:12px; display:grid;place-items:center; margin-bottom:16px;
+    background:linear-gradient(160deg,rgba(124,58,237,.35),rgba(91,33,182,.2));
+    border:1px solid rgba(167,139,250,.28); font-size:20px;
+  }
+  .card h3{margin:0 0 8px; font-size:16.5px}
+  .card p{margin:0; color:var(--muted); font-size:14.5px}
+
+  /* steps */
+  .steps{display:grid; gap:14px}
+  .step{display:flex; gap:18px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px}
+  .num{
+    flex:0 0 34px; height:34px; border-radius:10px; display:grid; place-items:center;
+    background:linear-gradient(160deg,var(--violet-2),var(--violet)); font-weight:700; font-size:14.5px;
+  }
+  .step h3{margin:0 0 4px; font-size:15.5px}
+  .step p{margin:0; color:var(--muted); font-size:14.5px}
+  code{
+    background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:6px;
+    padding:1.5px 6px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  .note{
+    margin-top:18px; border:1px solid rgba(167,139,250,.28); background:rgba(124,58,237,.10);
+    border-radius:14px; padding:16px 20px; font-size:14.5px; color:#D9D3F5;
+  }
+  footer{border-top:1px solid var(--line); margin-top:34px; padding:30px 0 46px; color:#71718A; font-size:13.5px}
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .foot a:hover{color:#fff}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/ItIsJameSSS/jverse/refs/heads/main/assets/logo.png" alt="JVerse">
+      <span>JVerse</span>
+    </div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#data">Base</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/ItIsJameSSS/jverse">GitHub</a>
+      <a href="index.html" title="Русский">RU</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/ItIsJameSSS/jverse/refs/heads/main/assets/logo.png" alt="JVerse">
+    </div>
+    <h1>Your music —<br><em>uncensored</em></h1>
+    <p class="sub">
+      JVerse brings back to Yandex Music the original versions of tracks that streaming
+      replaced with censored or shortened ones. Your own base, your own infrastructure.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/ItIsJameSSS/jverse/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16.5 5.5 10l1.4-1.4 4.1 4.1V3h2v9.7l4.1-4.1L18.5 10zM5 19h14v2H5z"/></svg>
+        Download APK
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/ItIsJameSSS/jverse">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        Repository
+      </a>
+    </div>
+    <p class="hint">Android 9+ · 17 MB · signed · no ads or analytics</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4671</b><i>tracks in the base</i></div>
+    <div class="stat"><b>32</b><i>audio storages</i></div>
+    <div class="stat"><b>382</b><i>album covers</i></div>
+    <div class="stat"><b>1470</b><i>lyrics</i></div>
+  </div>
+
+  <section>
+    <h2>What JVerse does</h2>
+    <p class="lead">One patch — and streaming serves the same tracks, but in their original form.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">🎧</div>
+        <h3>Original audio</h3>
+        <p>Tracks that streaming shortens or replaces with a censored version play in full, as intended.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🖼</div>
+        <h3>Covers and lyrics</h3>
+        <p>Along with the audio, album covers and lyrics are pulled — all from its own base.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>Breaks nothing</h3>
+        <p>Works inside Yandex Music via LSPatch: UI, search and recommendations stay in place.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>Fully independent</h3>
+        <p>Its own list, its own files, its own links. No third-party servers or subscriptions.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✅</div>
+        <h3>Verified base</h3>
+        <p>All 4671 links are checked automatically: 0 broken, 0 duplicates.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔄</div>
+        <h3>Updates itself</h3>
+        <p>The list lives in a public repository — a track or link can be updated in a couple of steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lead">Three steps, then you can close the patcher.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Install JVerse</h3>
+          <p>Download the APK from Releases and install it, allowing installs from unknown sources.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Tap "Process"</h3>
+          <p>The app injects the replacement module into the installed Yandex Music and offers to install the result.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Listen</h3>
+          <p>Open Yandex Music: if a track is in the base, its audio, cover and lyrics come from JVerse.</p>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      The patcher is only needed for installation — replacements work inside Yandex Music, JVerse itself can be closed.
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>How the base is organized</h2>
+    <p class="lead">Everything is open and on GitHub: one list and 32 audio storages.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">📄</div>
+        <h3>list_v2.json</h3>
+        <p>The list of tracks, albums, artists and links. Main repository <a href="https://github.com/ItIsJameSSS/jverse"><code>jverse</code></a>.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎵</div>
+        <h3>jverse-01 … jverse-31</h3>
+        <p>Audio files, name = track ID. This is how the base bypasses GitHub size limits.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔗</div>
+        <h3>Direct links</h3>
+        <p>Format: <code>raw.githubusercontent.com/…/tracks/&lt;id&gt;</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2>File verification</h2>
+    <p class="lead">APK checksum — make sure you downloaded the right file.</p>
+    <div class="card" style="margin-bottom:16px">
+      <h3>SHA-256</h3>
+      <p style="word-break:break-all; font-family:ui-monospace,Consolas,monospace; font-size:13px; color:#D9D3F5">
+        6BF7C6B09361DF519EA22114EB2B7E155CD7DCDFC7599705BA0DE371CACE7680
+      </p>
+      <p style="margin-top:10px">
+        Windows (PowerShell): <code>Get-FileHash .\JVerse-1.0.0.apk -Algorithm SHA256</code><br>
+        Linux / macOS: <code>sha256sum JVerse-1.0.0.apk</code>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <p class="lead">Short answers to the most common questions.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>How do I know replacements work?</h3>
+          <p>The JVerse app shows a green dot and says "replacements enabled". By ear — play a track from the base and compare with streaming.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Replacements disappeared after a Yandex Music update?</h3>
+          <p>An update overwrites the patch. Reopen JVerse, process the fresh Yandex APK and reinstall.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Yandex Music not visible in Android Auto?</h3>
+          <p>Android Auto → gear → 10 taps on "Version" → ⋮ → "Developer settings" → enable "Unknown sources".</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">?</div>
+        <div>
+          <h3>Removed JVerse — will replacements stay?</h3>
+          <p>Yes. The patch lives inside Yandex Music; JVerse is only needed for processing and installation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>JVerse · personal independent replacement base</span>
+      <span>
+        <a href="https://github.com/ItIsJameSSS/jverse">GitHub</a> ·
+        <a href="https://github.com/ItIsJameSSS/jverse/releases">Releases</a> ·
+        <a href="https://github.com/ItIsJameSSS/jverse/blob/main/CHANGELOG.md">Changelog</a> ·
+        <a href="https://github.com/ItIsJameSSS">ItIsJameSSS</a>
+      </span>
+    </div>
+    <p style="margin:14px 0 0">
+      Music and cover rights belong to their owners. The project is not affiliated with Yandex
+      and does not claim authorship of the content.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
